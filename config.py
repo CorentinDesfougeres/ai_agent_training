@@ -1,13 +1,8 @@
-
-
-# Model
 MODEL = 'gemini-2.5-flash'
 
+WORKING_DIRECTORY = "./calculator"
 
-# Tools
-
-
-MAX_CHARS = 10000              # Maximum number of characters to read from a file
+MAX_CHARS = 10000                       # Maximum number of characters to read from a file
 
 
 # Prompts

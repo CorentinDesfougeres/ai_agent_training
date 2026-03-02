@@ -3,8 +3,8 @@ import argparse
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
-from config import *
-from tools import TOOLS
+from config import MODEL, SYS_PROMPT
+from tools import TOOLS, call_function
 
 def main():
     load_dotenv()
@@ -34,8 +34,17 @@ def main():
         print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
     
     if response.function_calls:
+        function_results = []
         for call in response.function_calls:
-            print(f"Calling function: {call.name}({call.args})")
+            call_response = call_function(call, verbose=args.verbose)
+            if not call_response.parts:
+                raise RuntimeError("Error: call_response.parts is empty.")
+            if not call_response.parts[0].function_response or not call_response.parts[0].function_response.response:
+                raise RuntimeError("Error: function result is empty.")
+            
+            function_results.append(call_response.parts[0])
+            if args.verbose:
+                print(f"-> {call_response.parts[0].function_response.response}")
     else:
         print("Response:")
         print(response.text)

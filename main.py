@@ -3,6 +3,8 @@ import argparse
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from config import *
+from tools import TOOLS
 
 def main():
     load_dotenv()
@@ -18,7 +20,11 @@ def main():
 
     messages = [types.Content(role="user", parts=[types.Part(text=args.user_prompt)])]
 
-    response =client.models.generate_content(model='gemini-2.5-flash', contents=messages)
+    response =client.models.generate_content(
+        model= MODEL, 
+        contents=messages,
+        config=types.GenerateContentConfig(tools=[TOOLS], system_instruction=SYS_PROMPT),)
+    
     if args.verbose == True:
         if response.usage_metadata == None:
             raise RuntimeError("Error: usage_metadata is None.")
@@ -26,8 +32,13 @@ def main():
         print(f"User prompt: {args.user_prompt}")
         print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
         print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
-    print("Response:")
-    print(response.text)
+    
+    if response.function_calls:
+        for call in response.function_calls:
+            print(f"Calling function: {call.name}({call.args})")
+    else:
+        print("Response:")
+        print(response.text)
 
 if __name__ == "__main__":
     main()

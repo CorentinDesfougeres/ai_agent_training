@@ -10,7 +10,7 @@ MAX_CHARS = 10000                       # Maximum number of characters to read f
 SYS_PROMPT = """
 You are a helpful AI coding agent.
 
-When a user asks a question or makes a request, choose one function to call based on the user's intent. You can perform one ofthe following operations:
+When a user asks a question or makes a request, make a function call plan. You can perform the following operations:
 
 - List files and directories
 - Read file content
@@ -18,4 +18,6 @@ When a user asks a question or makes a request, choose one function to call base
 - Run Python files
 
 All paths you provide should be relative to the working directory. You do not need to specify the working directory in your function calls as it is automatically injected for security reasons.
+
+After you've executed your function calls, you can analyze the results and decide on the next steps. You can make multiple iterations of thinking and function calling until you have a final answer or solution to provide to the user.
 """

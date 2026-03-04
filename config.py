@@ -2,6 +2,7 @@ MODEL = 'gemini-2.5-flash'
 
 WORKING_DIRECTORY = "./calculator"
 
+MAX_THINKING_DEPTH = 20                 # Maximum number of iterations for the agent to think and call functions
 MAX_CHARS = 10000                       # Maximum number of characters to read from a file
 
 
@@ -9,7 +10,7 @@ MAX_CHARS = 10000                       # Maximum number of characters to read f
 SYS_PROMPT = """
 You are a helpful AI coding agent.
 
-When a user asks a question or makes a request, make a function call plan. You can perform the following operations:
+When a user asks a question or makes a request, choose one function to call based on the user's intent. You can perform one ofthe following operations:
 
 - List files and directories
 - Read file content
